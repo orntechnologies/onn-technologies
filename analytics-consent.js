@@ -68,9 +68,9 @@
   else if (saved !== 'accepted') clearCookies();
   document.addEventListener('DOMContentLoaded', () => {
     panel = document.createElement('section');
-    panel.setAttribute('aria-label', 'Analytics preferences');
+    panel.setAttribute('aria-label', 'Cookie preferences');
     panel.style.cssText = 'position:relative;background:#101b34;color:white;padding:20px;font:16px/1.5 system-ui;';
-    panel.innerHTML = '<strong>Optional website analytics</strong><p>Allow Google Analytics to measure visits and successful enquiries? You can use our forms and chatbot without analytics. Change your choice using Analytics preferences. <a href="/privacy-policy" style="color:#fff;text-decoration:underline">Privacy policy</a></p><p role="status">Current choice: ' + (saved || 'analytics off; no choice saved') + '</p><button type="button" data-choice="accepted">Accept analytics</button> <button type="button" data-choice="rejected">Reject analytics</button>';
+    panel.innerHTML = '<strong>Optional cookies</strong><p>We use optional cookies to measure visits and successful enquiries. You can use our forms and chatbot without these cookies. Change your choice using Cookie preferences. <a href="/privacy-policy" style="color:#fff;text-decoration:underline">Privacy policy</a></p><p role="status">Current choice: ' + (saved || 'optional cookies off; no choice saved') + '</p><button type="button" data-choice="accepted">Accept cookies</button> <button type="button" data-choice="rejected">Reject cookies</button>';
     panel.querySelectorAll('button').forEach(button => {
       button.style.cssText = 'padding:12px;margin:4px;border:2px solid white;background:white;color:#101b34;font:inherit;cursor:pointer';
       button.addEventListener('click', () => choose(button.dataset.choice));
@@ -79,7 +79,7 @@
     document.body.prepend(panel);
     document.querySelectorAll('[data-analytics-preferences]').forEach(button => button.addEventListener('click', () => {
       previousFocus = button;
-      panel.querySelector('[role="status"]').textContent = 'Current choice: ' + (accepted ? 'accepted' : 'analytics off');
+      panel.querySelector('[role="status"]').textContent = 'Current choice: ' + (accepted ? 'accepted' : 'optional cookies off');
       panel.hidden = false;
       panel.querySelector('button').focus();
     }));

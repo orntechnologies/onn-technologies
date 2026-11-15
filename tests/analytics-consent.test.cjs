@@ -52,3 +52,10 @@ test('homepage has no unconditional Google script; forms keep independent submis
  assert.match(bot,/name="privacy_consent" type="checkbox"[^>]*required/);
  assert.doesNotMatch(source,/FormData|fetch\(/);
 });
+
+test('visitor controls use clear cookie wording',()=>{
+ assert.match(source,/Accept cookies<\/button>/);
+ assert.match(source,/Reject cookies<\/button>/);
+ assert.doesNotMatch(source,/Accept analytics|Reject analytics|Optional website analytics/);
+ for(const file of ['index.html','privacy-policy.html'])assert.match(fs.readFileSync(file,'utf8'),/>Cookie preferences<\/button>/);
+});
