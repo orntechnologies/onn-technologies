@@ -1,0 +1,16 @@
+/* Keep secondary actions readable on the blue consultation panels. */
+.cta .btn-outline {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #bcd8f5;
+  box-shadow: none;
+}
+.cta .btn-outline:hover {
+  background: #ffffff;
+  color: #102039;
+  border-color: #ffffff;
+}
+.cta .btn-outline:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
