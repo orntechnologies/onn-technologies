@@ -8,8 +8,8 @@ const bot = fs.readFileSync(path.join(root, 'chatbot.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'chatbot.css'), 'utf8');
 
 test('new Microsoft-focused design is the homepage', () => {
-  assert.match(html, /ONN Technologies \| Microsoft Business Solutions/);
-  assert.match(html, /Make work <span>smarter\.<\/span>/);
+  assert.match(html, /SharePoint, Power Apps &amp; EDRMS South Africa \| ONN Technologies/);
+  assert.match(html, /SharePoint\.<br\/><span>Power Apps\.<\/span>/);
   assert.match(html, /Explore our solutions/);
   assert.match(html, /Employee HR, Onboarding &amp; IPMS/);
   assert.doesNotMatch(html, /DESIGN PREVIEW ONLY/);

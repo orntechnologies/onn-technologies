@@ -35,7 +35,7 @@ test('social metadata selects a large, accessible PNG on the canonical origin', 
   const title = html.match(/<title>([^<]+)<\/title>/)[1];
   assert.equal(meta('og:title'), title);
   assert.equal(meta('twitter:title'), title);
-  assert.match(title, /Microsoft Business Solutions/);
+  assert.match(title, /SharePoint, Power Apps &amp; EDRMS South Africa/);
   assert.equal(meta('twitter:description'), meta('og:description'));
   assert.equal(meta('description'), meta('og:description'));
   for (const term of ['Microsoft 365', 'SharePoint', 'Power Platform', 'Azure', 'EDRMS', 'custom software', 'AI', 'intelligent automation']) {
