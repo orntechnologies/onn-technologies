@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# ChatGPT search crawler; independent from model-training permissions.
+User-agent: OAI-SearchBot
+Allow: /
+
 Sitemap: https://onntechnologies.co.za/sitemap.xml
