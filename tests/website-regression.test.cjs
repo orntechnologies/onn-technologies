@@ -9,16 +9,16 @@ const css = fs.readFileSync(path.join(root, 'chatbot.css'), 'utf8');
 
 test('new Microsoft-focused design is the homepage', () => {
   assert.match(html, /ONN Technologies \| Microsoft Business Solutions/);
-  assert.match(html, /We Build <span>Intelligent<\/span>/);
-  assert.match(html, /Explore our expertise/);
+  assert.match(html, /Make work <span>smarter\.<\/span>/);
+  assert.match(html, /Explore our solutions/);
   assert.match(html, /Employee HR, Onboarding &amp; IPMS/);
   assert.doesNotMatch(html, /DESIGN PREVIEW ONLY/);
 });
 
-test('new homepage lists all six services', () => {
+test('new homepage lists current ten services', () => {
   const section = html.match(/<section class="section light" id="services">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(section, 'services section exists');
-  assert.equal((section.match(/class="card"/g) || []).length, 6);
+  assert.equal((section.match(/class="card"/g) || []).length, 10);
   for (const item of ['Microsoft 365', 'SharePoint &amp; EDRMS', 'Power Platform', 'Azure &amp; Integration', 'Custom Development', 'Intelligent Automation']) {
     assert.ok(section.includes(item), 'service present: ' + item);
   }
@@ -71,7 +71,7 @@ test('enquiry explains third-party processing and links to the privacy notice', 
   const form = html.match(/<form id="contactForm"[\s\S]*?<\/form>/)?.[0];
   assert.ok(form, 'contact form exists');
   assert.match(form, /processed through FormSubmit and emailed to our business inbox/);
-  assert.match(form, /<a href="privacy.html">privacy notice<\/a>/);
+  assert.match(form, /<a href="\/privacy-policy">privacy policy<\/a>/);
   const privacy = fs.readFileSync(path.join(root, 'privacy.html'), 'utf8');
   assert.match(privacy, /Privacy Notice/);
   assert.match(privacy, /info@onntechnologies\.co\.za/);
